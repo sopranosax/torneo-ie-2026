@@ -64,7 +64,7 @@
 
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbxjr9iQe022rsuG7nD5-znqks3qpreDZV_RVN2OR2ejdEeEiX9HiXawZ_3QZd3rNeiJ/exec';
-var OPC = {"sede":["Antonio Varas","Maipú","Plaza Norte","Plaza Vespucio","Puente Alto","Puerto Montt","San Bernardo","San Carlos de Apoquindo","Villarrica","Viña del Mar"],"canal":["Correo del Torneo I&E","Docente en clases","Tutoría de sede","Redes sociales de Duoc UC","Un compañero o compañera","Otro medio"],"p1":["Muy clara","Clara","Medianamente clara","Poco clara","Nada clara"],"intencion":["Para competir en el torneo","Para acceder a los talleres","Para ambas cosas"],"talleres":[{"n":"Taller 1: Quién es tu cliente y dónde está","r":"Alejandro Ovalle"},{"n":"Taller 2: La Conversación de la Venta","r":"Marco Soto"},{"n":"Taller 3: Precio, margen y negociación","r":"Manuel Galaz"},{"n":"Taller 4: Pitch","r":"Ariel Matus"}],"modo":["En vivo","En grabación","En vivo y en grabación","Aún no lo he visto"],"nota":["1","2","3","4","5","6","7"],"tnv":["El horario de las sesiones en vivo","No sabía que quedaban grabados","Falta de tiempo","Los temas no eran lo que buscaba","Otro motivo"],"etapa":["No participé en el Desafío","Participé en una parte del Desafío","Completé el Desafío","Participé en la Final Nacional"],"p2":["Muy bueno","Bueno","Regular","Malo","Muy malo"],"p3":["Aportó muchísimo","Aportó bastante","Aportó medianamente","Aportó poco","No aportó"],"p4":["Excelente","Muy buena","Buena","Aceptable","Insuficiente"],"p5":["Sí, totalmente","Sí, probablemente","No lo tengo claro","Probablemente no","No, para nada"],"p6":["Seguir vendiendo","Seguir desarrollándolo","Todavía no lo sé","Ponerlo en pausa"],"p7":["Convocatoria y difusión","Talleres","Acompañamiento de tu tutoría","Hitos y entregas","Preselección en sede","Final Nacional","Ninguna, todas funcionaron bien"],"b1":["Carga académica","Trabajo o responsabilidades familiares","Los horarios","Falta de claridad sobre los pasos a seguir","Necesitaba más acompañamiento","Mi proyecto cambió de rumbo","Otro motivo"],"b3":["Sí","Tal vez","No"],"c4":["Falta de tiempo por clases o trabajo","Aún no tenía una idea o un emprendimiento","Preferí prepararme más antes de competir","Me interesaba más aprender que competir","Falta de claridad sobre cómo empezar","Otro motivo"],"c5":["Sí","Tal vez","No"]};
+var OPC = {"sede":["Antonio Varas","Maipú","Plaza Norte","Plaza Vespucio","Puente Alto","Puerto Montt","San Bernardo","San Carlos de Apoquindo","Villarrica","Viña del Mar"],"canal":["Correo del Torneo I&E","Docente en clases","Tutoría de sede","Redes sociales de Duoc UC","Un compañero o compañera","Otro medio"],"p1":["Muy clara","Clara","Medianamente clara","Poco clara","Nada clara"],"intencion":["Para competir en el torneo","Para acceder a los talleres","Para ambas cosas"],"talleres":[{"n":"Taller 1: Quién es tu cliente y dónde está","r":"Alejandro Ovalle"},{"n":"Taller 2: La Conversación de la Venta","r":"Marco Soto"},{"n":"Taller 3: Precio, margen y negociación","r":"Manuel Galaz"},{"n":"Taller 4: Pitch","r":"Ariel Matus"}],"modo":["En vivo","En grabación","En vivo y en grabación","Aún no lo he visto"],"nota":["1","2","3","4","5","6","7"],"tnv":["El horario de las sesiones en vivo","No sabía que quedaban grabados","Falta de tiempo","Los temas no eran lo que buscaba","Otro motivo"],"etapa":["No participé en el Desafío","Participé en una parte del Desafío","Completé el Desafío","Participé en la Final Nacional"],"p2":["Muy bueno","Bueno","Regular","Malo","Muy malo"],"p3":["Aportó muchísimo","Aportó bastante","Aportó medianamente","Aportó poco","No aportó"],"p4":["Excelente","Muy buena","Buena","Aceptable","Insuficiente"],"p5":["Sí, totalmente","Sí, probablemente","No lo tengo claro","Probablemente no","No, para nada"],"p6":["Seguir vendiendo","Seguir desarrollando el proyecto","Hacer una pausa","Todavía no lo sé"],"p7":["Convocatoria y difusión","Talleres","Acompañamiento de tu tutoría","Hitos y entregas","Preselección en sede","Final Nacional","Ninguna, todas funcionaron bien"],"b1":["Carga académica","Trabajo o responsabilidades familiares","Los horarios","Falta de claridad sobre los pasos a seguir","Necesitaba más acompañamiento","Mi proyecto cambió de rumbo","Otro motivo"],"b3":["Sí","Tal vez","No"],"c4":["Falta de tiempo por clases o trabajo","Aún no tenía una idea o un emprendimiento","Preferí prepararme más antes de competir","Me interesaba más aprender que competir","Falta de claridad sobre cómo empezar","Otro motivo"],"c5":["Sí","Tal vez","No"]};
 var TOKEN = (new URLSearchParams(location.search).get('t') || '').trim().toUpperCase();
 var BOOT = { token: TOKEN, modo: TOKEN ? 'encuesta' : 'invalido', opc: OPC };
 var O = BOOT.opc;
@@ -78,10 +78,10 @@ var PREG = {
   tnv: {t:'¿Qué influyó en que aún no veas los talleres?', h:'Marca hasta dos opciones.', multi:2},
   etapa: {t:'¿Cómo fue tu participación en el Desafío?'},
   p2: {t:'¿Cómo evalúas el acompañamiento de tu tutoría de sede?'},
-  p3: {t:'¿Cuánto aportó tu participación en el Torneo I&E al desarrollo de habilidades relevantes para tu formación?', h:'Creatividad, comunicación, trabajo colaborativo, emprendimiento.'},
+  p3: {t:'¿Cuánto aportó tu participación en el Torneo I&E al desarrollo de tu emprendimiento o idea de negocio?'},
   p4: {t:'En general, ¿cómo evalúas tu experiencia completa en el Torneo I&E 2026?'},
   p5: {t:'¿Recomendarías a otros estudiantes participar en el Torneo I&E?'},
-  p6: {t:'Ahora que terminó el torneo, ¿qué harás con tu emprendimiento?'},
+  p6: {t:'Ahora que terminó el torneo, ¿qué harás con tu emprendimiento o idea de negocio?'},
   p7: {t:'¿Qué etapa del torneo deberíamos fortalecer primero para la próxima edición?'},
   b1: {t:'¿Qué influyó en que no siguieras hasta el final del Desafío?', h:'Marca hasta dos opciones.', multi:2},
   b3: {t:'¿Te gustaría participar en una próxima edición?'},
@@ -94,7 +94,7 @@ var RUTAS = { A: ['p2','p3','p4','p5','p6','p7'], B: ['b1','b3'], C: ['c4','c5']
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 function bloque(id){
-  var p = PREG[id], h = '<div class="card" id="c_'+id+'"><p class="q">'+(id!=='comentario'?'<span class="num"></span>':'')+esc(p.t)+'</p>';
+  var p = PREG[id], h = '<div class="card" id="c_'+id+'"><p class="q">'+(id!=='comentario'?'<span class="num"></span>':'')+'<span id="qt_'+id+'">'+esc(p.t)+'</span></p>';
   if (p.h) h += '<p class="hint">'+esc(p.h)+'</p>';
   if (p.tipo === 'select') {
     h += '<select id="f_'+id+'" onchange="setVal(\''+id+'\',this.value)"><option value="">Selecciona tu sede</option>';
@@ -182,9 +182,11 @@ function marcarT(i, k, el){
     var vio = el.value !== O.modo[3];
     document.getElementById('tnota_'+i).classList.toggle('oculto', !vio);
     if (!vio) { delete R.t[i].n; [].slice.call(document.querySelectorAll('input[name="tn'+i+'"]')).forEach(function(x){ x.checked = false; }); pintar('tn'+i); }
-    var ninguno = ningunoVisto();
-    document.getElementById('c_tnv').classList.toggle('oculto', !ninguno);
-    if (!ninguno && R.tnv) { delete R.tnv; [].slice.call(document.querySelectorAll('input[name="tnv"]')).forEach(function(x){ x.checked = false; }); pintar('tnv'); }
+    var falta = algunoNoVisto();
+    document.getElementById('c_tnv').classList.toggle('oculto', !falta);
+    document.getElementById('qt_tnv').textContent = ningunoVisto() ?
+      '¿Qué influyó en que aún no veas los talleres?' : '¿Qué influyó en que aún no veas algunos de los talleres?';
+    if (!falta && R.tnv) { delete R.tnv; [].slice.call(document.querySelectorAll('input[name="tnv"]')).forEach(function(x){ x.checked = false; }); pintar('tnv'); }
   }
   document.getElementById('tl_'+i).classList.remove('falta');
   if (tallerCompleto()) limpiar('talleres');
@@ -192,6 +194,7 @@ function marcarT(i, k, el){
 }
 
 function ningunoVisto(){ return R.t.every(function(x){ return x.m === O.modo[3]; }); }
+function algunoNoVisto(){ return R.t.some(function(x){ return x.m === O.modo[3]; }); }
 function tallerOk(i){ var x = R.t[i]; return !!x.m && (x.m === O.modo[3] || !!x.n); }
 function tallerCompleto(){ return [0,1,2,3].every(tallerOk); }
 function soloTalleres(){ return R.intencion === O.intencion[1]; }
@@ -219,7 +222,7 @@ function limpiar(id){ var c = document.getElementById('c_'+id); if (c) c.classLi
 function enviar(){
   var r = rutaActual();
   var req = ['sede','canal','p1','intencion','talleres'];
-  if (ningunoVisto()) req.push('tnv');
+  if (algunoNoVisto()) req.push('tnv');
   req.push('etapa');
   if (r) req = req.concat(preguntasRuta(r));
   var malT = [0,1,2,3].filter(function(i){ return !tallerOk(i); });
